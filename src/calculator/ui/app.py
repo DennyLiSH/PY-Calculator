@@ -14,6 +14,7 @@ from calculator.core import (
     HistoryManager,
     MemoryManager,
 )
+from calculator.logging_config import get_logger
 from calculator.theme import ThemeColors, ThemeManager
 from calculator.utils import load_history, load_settings, save_history, save_settings
 
@@ -21,6 +22,8 @@ from .buttons import ButtonGrid
 from .display import Display
 from .history_panel import HistoryPanel
 from .keyboard import KeyboardHandler
+
+logger = get_logger(__name__)
 
 
 class CalculatorApp:
@@ -99,7 +102,7 @@ class CalculatorApp:
             try:
                 return Settings.from_dict(data)
             except Exception:
-                pass
+                logger.warning("设置加载失败，使用默认设置")
         return Settings()
 
     def _load_history(self) -> None:

@@ -9,7 +9,11 @@
 - 键盘快捷键
 """
 
+from calculator.logging_config import setup_logging
 from calculator.ui import CalculatorApp
+
+# 初始化日志系统
+setup_logging()
 
 __version__ = "1.0.0"
 __author__ = "Developer"

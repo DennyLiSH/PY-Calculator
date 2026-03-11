@@ -4,12 +4,15 @@
 """
 
 import json
+import logging
 from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 from .constants import CONFIG_FILE, HISTORY_FILE
+
+logger = logging.getLogger(__name__)
 
 
 def save_json(data: dict[str, Any] | list[dict[str, Any]], path: Path) -> None:
@@ -53,7 +56,8 @@ def load_json(path: Path) -> dict[str, Any] | list[dict[str, Any]] | None:
     try:
         with open(path, encoding="utf-8") as f:
             return json.load(f)  # type: ignore[no-any-return]
-    except json.JSONDecodeError, OSError:
+    except (json.JSONDecodeError, OSError) as e:
+        logger.warning(f"加载 JSON 文件失败: {path}, 错误: {e}")
         return None
 
 

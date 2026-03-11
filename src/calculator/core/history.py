@@ -3,11 +3,14 @@
 存储和管理计算历史，支持持久化。
 """
 
+import logging
 from dataclasses import dataclass, field
 from datetime import datetime
 from decimal import Decimal
 from typing import Any
 from uuid import UUID, uuid4
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -207,8 +210,9 @@ class HistoryManager:
             try:
                 entry = HistoryEntry.from_dict(item)
                 manager._entries.append(entry)
-            except KeyError, ValueError:
+            except (KeyError, ValueError) as e:
                 # 跳过无效的条目
+                logger.warning(f"跳过无效的历史记录条目: {item}, 错误: {e}")
                 continue
         return manager
 
