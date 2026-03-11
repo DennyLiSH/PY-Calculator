@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv init:*)",
+      "Bash(mkdir -p src/calculator/core)",
+      "Bash(mkdir -p src/calculator/ui)",
+      "Bash(mkdir -p src/calculator/theme)",
+      "Bash(mkdir -p src/calculator/config)",
+      "Bash(mkdir -p src/calculator/utils)",
+      "Bash(mkdir -p tests/unit)",
+      "Bash(mkdir -p tests/integration)",
+      "Bash(mkdir -p docs/python-best-practices/references)",
+      "Bash(uv sync:*)",
+      "Bash(uv run:*)"
+    ]
+  }
+}
