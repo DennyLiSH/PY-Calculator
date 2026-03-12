@@ -56,7 +56,7 @@ htmlcov/
 Thumbs.db
 
 # Project-specific
-python-best-practices*/
+_*/
 
 # Claude Code
 .claude/
